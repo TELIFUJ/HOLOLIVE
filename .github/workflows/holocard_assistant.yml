@@ -1,0 +1,56 @@
+name: Holocard assistant validated update
+on:
+  schedule:
+    - cron: '30 0 * * *'
+  workflow_dispatch:
+    inputs:
+      restore_batch:
+        description: 'Optional successful batch ID to restore; leave empty to collect sources'
+        required: false
+        default: ''
+  push:
+    branches: [main]
+    paths: ['assistant/scripts/**', '.github/workflows/holocard_assistant.yml']
+permissions:
+  contents: write
+concurrency:
+  group: holocard-assistant-update
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r assistant/scripts/requirements.txt
+      - run: sudo apt-get update -qq && sudo apt-get install -y poppler-utils
+      - name: Test failed-batch protection and restore checks
+        run: python assistant/scripts/test_pipeline.py
+      - name: Collect and validate official sources
+        if: ${{ inputs.restore_batch == '' }}
+        run: python assistant/scripts/update_pipeline.py --destination assistant/data
+      - name: Restore verified batch
+        if: ${{ inputs.restore_batch != '' }}
+        env:
+          RESTORE_BATCH: ${{ inputs.restore_batch }}
+        run: python assistant/scripts/restore_batch.py --destination assistant/data --batch "$RESTORE_BATCH"
+      - name: Commit successful data batch
+        run: |
+          git config user.name 'holocard-data-bot'
+          git config user.email 'holocard-data-bot@users.noreply.github.com'
+          git add assistant/data
+          if ! git diff --cached --quiet; then
+            git commit -m 'Update validated Holocard data batch'
+            git push
+          fi
+      - name: Preserve source responses and failure diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: holocard-source-evidence-${{ github.run_id }}
+          path: assistant/evidence/
+          retention-days: 90
+          if-no-files-found: warn

@@ -1,0 +1,269 @@
+{
+  "schema_version": 1,
+  "translations": {
+    "Q776": {
+      "question_zh": "表演階段結束時，こより棄置所附『なんでも爆解！』並使對手倒下，能發動 Gift 嗎？",
+      "answer_zh": "可以。hEB01-034 的能力使 hBP04-013 博衣こより造成 30 點特殊傷害，因此可以使用 Gift『絶対諦めない！』。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "3347e62a117d613cc9cdad26a77a5075a60b955941025a92d3d869d15fae5cbc"
+    },
+    "Q775": {
+      "question_zh": "クロニー用『巻き戻し』選擇附有工具的對方後排 Debut，工具也能回手嗎？",
+      "answer_zh": "可以，工具可以回到對方手牌。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "4a993b8a5618001c7cab9de6ab94365dacd9e9c8166814f42d757343fb5ff156"
+    },
+    "Q774": {
+      "question_zh": "後排沒有赤井はあと時，仍能用『ちゃま旅』讓自己的赤井はあと本回合 Arts 無色需求減 1 嗎？",
+      "answer_zh": "可以。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "f170988ae463dbc0b410224d6897e12f29713f331abffc7eb8f57e6c113e6246"
+    },
+    "Q773": {
+      "question_zh": "ムーナ的 Arts 使對手倒下後，Gift 又使另一位倒下，能再使用同一 Gift 嗎？",
+      "answer_zh": "可以，再次使用『夜を照らす光』。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "07f69b15e002f3e2890fef2d73a786de815ffe5352ba0ab668a97e764adefc0b"
+    },
+    "Q772": {
+      "question_zh": "棄牌區只有 1 張吉祥物或粉絲，能用ミオ的聯動效果將它放回牌庫頂嗎？",
+      "answer_zh": "不能。這項能力將卡片放回是費用，必須放回 2 張。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "5d4a7e7681bb1706daeb38c981f19c9d0459934652d88e83ef1a965e9ed4dbc9"
+    },
+    "Q771": {
+      "question_zh": "對方中央位倒下時牌庫有 7 張；先用帽衫抽 2 張後，能再發動推リオナ的 SP 技能嗎？",
+      "answer_zh": "不能。判斷時點是對方中央位倒下時，當時牌庫仍有 7 張，不能使用『生き抜いていくんです！』。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "188101f91b412fcb9b38d6253ec80f4be10aa758169aa98c27fefb35eff6a3dc"
+    },
+    "Q770": {
+      "question_zh": "舞台有至少 3 位成員時，はじめ的聯動效果能檢索 hBP09-015 嗎？",
+      "answer_zh": "可以。hBP09-015 的 Gift 僅在舞台運作；它不在舞台時，接棒費用仍為 1。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "279b2bb0763f3e352dc2f167ae0bcf8665a4758047655ba02c853e8217b0523b"
+    },
+    "Q769": {
+      "question_zh": "後攻第一回合先用クロニー的能力 Bloom，再用『ブルームステージ』還能 Bloom 嗎？",
+      "answer_zh": "不能。雙方在自己的第一回合，依規則不能 Bloom；這種情況下使用『ブルームステージ』也不能 Bloom。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "37e3d084437158ff654a01d9eba0767c0a9815b7cd8d7893660460493cc43fe7"
+    },
+    "Q768": {
+      "question_zh": "棄牌區沒有持有 Gift 的成員，支付熱千めら推技能費用後也仍沒有，還能讓所選熱千めら的 Arts 無色需求減 1 嗎？",
+      "answer_zh": "可以。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "2fea1fb673c18384776c110b85e28312e920b2e77f795ec41733012c3b7a0a3c"
+    },
+    "Q767": {
+      "question_zh": "殘餘 HP 10 的 Zeta 被ムーナ的 Arts 擊倒；處理ムーナ後續 Gift 的 50 傷害時，還能用 Zeta 的 V.7 嗎？",
+      "answer_zh": "可以。先處理ムーナ的 Gift『夜を照らす光』，之後才進行 Zeta 的倒下處理，因此能使用『V.7』。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "42014e5b2b079ef1395ad28206fca4eebbc52c94c2df42e385af3f1d135bd016"
+    },
+    "Q299": {
+      "question_zh": "中央成員是白綠雙色時，獅白的 SP 推技能『狙撃』能使用嗎？",
+      "answer_zh": "可以使用。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "9d5a2dd418bbc06e3a2fe1832fa615dc09c758c8764584ff6307535c71c047db"
+    },
+    "Q309": {
+      "question_zh": "沒有 HP 減少的成員時，獅白『プリペア』仍能將應援牌庫頂 1 張送入棄牌區嗎？",
+      "answer_zh": "可以送入棄牌區。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "0e777cd76279f47be8f38fd7c3df0503ddd2142305d8b90ccde45bc6cca4dd66"
+    },
+    "Q356": {
+      "question_zh": "後排沒有應援卡時，獅白『歌う事は楽しい事』仍能改為棄置附在自己身上的 SSRB 嗎？",
+      "answer_zh": "可以。這是由附有該粉絲卡的成員能力所進行的應援卡棄置，因此可以改為棄置 SSRB。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "362f92e6c7b228201db6a3203811e73c930921c1d14f1b7e92ebd631f66dbd9c"
+    },
+    "Q355": {
+      "question_zh": "獅白『歌う事は楽しい事』要棄置後排的應援卡時，能改為棄置附在獅白身上的 SSRB 嗎？",
+      "answer_zh": "可以。這是由附有該粉絲卡的成員能力所進行的應援卡棄置，因此可以改為棄置 SSRB。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "629cb24687e68c000ad5d9665da2eddc1612742ba7c501cab0cb33959d78dfcb"
+    },
+    "Q310": {
+      "question_zh": "獅白的 Bloom 效果能將棄牌區 2 張綠色應援卡都附給同一位 #シューター 嗎？",
+      "answer_zh": "不能。這項能力讓至多 2 位持有 #シューター 的成員各附上 1 張綠色應援卡；只選 1 位時只能附 1 張。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "7c59bd0e386638868b6c308f6d05950d25a7a2610ce3989bdbaaad334d8d34fe"
+    },
+    "Q334": {
+      "question_zh": "Risu 的『繋がる思い』只要有 Iofi 或 Moona 其中一位，就能加 10 嗎？",
+      "answer_zh": "可以，加 10。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "4c15157126f69114c82edfff714db50c2953c2023422df97da906a07f2a392b5"
+    },
+    "Q335": {
+      "question_zh": "Risu 的『同期の絆』可以不從牌庫公開任何 Debut 嗎？",
+      "answer_zh": "可以。1 張也不公開，接著洗牌，結束效果結算。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "d933b5ebcc4b6048aa51fd42eef2fba4c73bbee86c64ed60ef5ce7dd25505f67"
+    },
+    "Q336": {
+      "question_zh": "Risu 的『魔法の森のリスの女の子』缺少綠色或藍色應援其中一種，仍能加 50 嗎？",
+      "answer_zh": "可以，加 50。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "4075739c24e97fea9864366bff5fde3b593aa0e4d74e964f2016724b64c67f0d"
+    },
+    "Q357": {
+      "question_zh": "『フブラ』能力要棄置應援卡時，能用獅白所附的 SSRB 代替嗎？",
+      "answer_zh": "不能。SSRB 只在附有它的獅白自身能力要求棄置應援卡時適用，不能用來代替『フブラ』能力的棄置。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "9846852f17bc93785029302114e4926c925c1289506d75f781064521efcadf3f"
+    },
+    "Q374": {
+      "question_zh": "莉々華被星街的 Arts 擊倒，同時涉及兩位推的 SP 技能時，哪一個先使用？",
+      "answer_zh": "先使用己方 hBP04-003 一条莉々華的 SP 推技能『かわいい！ ポジティブ！ ジーニアス！』，再處理對方星街的『シューティングスター』。請對照原文所列推與成員版本。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "98d14651b65afea16cd160f5559b5291d26874a2a345019986a4ba20cc67f659"
+    },
+    "Q373": {
+      "question_zh": "莉々華的 SP 技能一定要各公開並加入 1 張莉々華與限界飯嗎？",
+      "answer_zh": "不必。可以只加入其中一張，然後結束處理。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "dac8ddd85034b85d31a39a2b9230c411ea62102787774680ad4c3443f8059afa"
+    },
+    "Q382": {
+      "question_zh": "らでん的『冷静沈着』能讓かなた的『ぎゅっぎゅっ』把剩餘 HP 改成 50 嗎？",
+      "answer_zh": "不能。HP 不發生變動，因此不能變為 50。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "0d3b83d3a2eaa88ded525fe197c3ab4ddc36d6fae6da6dad6933784de7b9519b"
+    },
+    "Q620": {
+      "question_zh": "らでん的『御後がよろしいようで』如何處理？",
+      "answer_zh": "可以將附在 hBP04-025 らでん身上的 2 張應援卡，分別轉附給己方 2 位後排成員，各 1 張。若如此做，這個 Arts 加 30，之後造成 Arts 傷害。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "a5146ae23c8b49d874108ee866556addec3c111d67011814293a2856e5a614c7"
+    },
+    "Q383": {
+      "question_zh": "只有 1 位後排成員時，らでん的『御後がよろしいようで』能加 30 嗎？",
+      "answer_zh": "不能。必須能將所附 2 張應援卡轉附給 2 位成員，才可加 30。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "e81193681589323aa2c34dbef6e05c35322c809a60731152a9d26b985a743c0f"
+    },
+    "Q452": {
+      "question_zh": "莉々華的 Arts 同時擊倒中央與聯動位的 hBP05-035 みこ，兩個 Gift 合計能加入幾張み俺恥？",
+      "answer_zh": "中央位與聯動位各自發揮能力，合計至多加入 3 張。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "5898ad6758e00c6e5c95c7c93040237e494a786f5e7637095494eb1c7f305f95"
+    },
+    "Q428": {
+      "question_zh": "莉々華分別造成 80 Arts 傷害、50 與 30 特殊傷害時，スバル的減傷能把減 30 分配到各次傷害嗎？",
+      "answer_zh": "不能。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "0e9ca81637906cdc641fc842e85147f7ae357eb96adc82a675fd258feb6c6b1e"
+    },
+    "Q422": {
+      "question_zh": "對附有 Kotori 的中央位キアラ分別造成 50 與 30 特殊傷害，實際各是多少？",
+      "answer_zh": "每次特殊傷害各減少 10，因此分別造成 40 與 20 傷害。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "965e102e848a23c2240a0e372256ac4e8bf7dc781ef0ad494eb081c8ecc0ec63"
+    },
+    "Q387": {
+      "question_zh": "已用限界飯、對方沒有中央位時，莉々華攻擊聯動位，仍能造成聯動位的 30 特殊傷害嗎？",
+      "answer_zh": "可以。不對不存在的中央位造成 50 傷害，仍可對聯動位造成 30 傷害。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "caebe5e9b9d499f84fb4a41f46ca67bf35cd54aebd4a2adf79a4de3c81c3926b"
+    },
+    "Q386": {
+      "question_zh": "莉々華發動 Bloom 效果 KPG，由哪一方選擇移到聯動位的後排成員？",
+      "answer_zh": "由沒有使用這個 KPG 能力的玩家選擇。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "da2d81e72408773d130a01a0c562a6102f82f6d41dc1ba66c265c692b742f2e5"
+    },
+    "Q385": {
+      "question_zh": "莉々華的 KPG 使對方成員移到聯動位，對方能累積 holo Power 嗎？",
+      "answer_zh": "不能。只有進行『聯動』時才會累積 holo Power，單純移動到聯動位並不等同聯動。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "6e61107003c8e8a509bedc91b38b83b46aa8707b422d312882f573ed29845529"
+    },
+    "Q679": {
+      "question_zh": "棄牌區有 4 張限界飯，仍能使用優しいモンスター嗎？",
+      "answer_zh": "可以。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "38dc82fbf9d523d49f6bb850f0276df0ab29d1bbcdfa0b4d20e8964be3b2989d"
+    },
+    "Q405": {
+      "question_zh": "限界飯的『無色減 1』是什麼意思？",
+      "answer_zh": "使用 Arts 所需的應援卡數量，減少 1 個無色需求。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "df61e16b1d1d3b0b82326a07375b91405ad3f0cb707302710599df68538f4a4c"
+    },
+    "Q429": {
+      "question_zh": "らでん附有 2 張應援，另一位成員附有 1 張時，能用まいたけダンス卻不轉附任何應援給らでん嗎？",
+      "answer_zh": "不能。支援卡在無法選擇指定卡片、且能力發揮也不改變狀況時，不能使用。此題的盤面與行為請依原文一起判讀。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "e169e215716c716c6c847e7ab31b0f5a43953f4eca31cbe92f7ca110c76cb621"
+    },
+    "Q424": {
+      "question_zh": "第一次まいたけダンス讓らでん從 0 張應援變成 2 張，第二次變成 3 張，合計能加 20 嗎？",
+      "answer_zh": "不能。使用時符合附有至少 3 張應援的條件才加 10；此情境只有加 10。官方原文另標示曾修正。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "7f4a3e79f16442013b20633d41c268ebda5b8a1f2f1bc3703b7e508d25502115"
+    },
+    "Q406": {
+      "question_zh": "舞台只有附有 3 張應援的らでん，能用まいたけダンス讓 Arts 加 10 嗎？",
+      "answer_zh": "可以。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "905b77730a1c2523b51d175b0e3007b9f17ff92ceedd6a58aec1fc27f15935aa"
+    },
+    "Q453": {
+      "question_zh": "莉々華『いつでも軌道修正できる』面對對方聯動位的 1st Buzz，也能加 70 嗎？",
+      "answer_zh": "可以，加 70。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "99c978fcd93fbf6609c9b14d1d34d27afa7011824e563cc5e51e989dfaf51f33"
+    },
+    "Q468": {
+      "question_zh": "應援牌庫為 0 張時，Risu 的 BRRRR 還能從牌庫抽 1 張嗎？",
+      "answer_zh": "可以，仍能抽 1 張。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "e3a9f21d128d8c3be6e537f7bec7265358130ccfc28e076e3f2a8f1656464b1d"
+    },
+    "Q622": {
+      "question_zh": "らでん hSD15-005 在對方回合倒下，何時以 Gift 轉附應援？",
+      "answer_zh": "倒下處理中先結算『倒下時』能力：先將 1 張應援轉附給其他成員，再把這張らでん送入棄牌區、己方生命減 1。翻開 1 張生命卡，將該應援送給己方舞台成員。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "6dbc50714e6e3941e4ba93930b18a3203af3458035c4dd3ff3de52c747782eec"
+    },
+    "Q627": {
+      "question_zh": "らでん hSD15-008 擊倒カリオペ hSD18-007，雙方 Gift 哪個先結算？",
+      "answer_zh": "先結算回合玩家的能力，因此先處理らでん的『薄明』。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "9069e39a9b2a4e09d36dc1f8b023d3829f987ffb7dfea4db09ba78d517568733"
+    },
+    "Q626": {
+      "question_zh": "らでん hSD15-008 擊倒星街 hSD17-008，雙方 Gift 哪個先結算？",
+      "answer_zh": "先結算回合玩家的能力，因此先處理らでん的『薄明』。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "2735005e10a426f191bc1fa5f1147f406362f08bf384744b80261b6fa3a3c1fc"
+    },
+    "Q625": {
+      "question_zh": "らでん hSD15-008 擊倒みこ hSD16-007，雙方 Gift 哪個先結算？",
+      "answer_zh": "先結算回合玩家的能力，因此先處理らでん的『薄明』。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "56298a892d941de02b922b4ab38c5331bd8854e4dddc269a2ca824ecd2cd4613"
+    },
+    "Q624": {
+      "question_zh": "らでん hSD15-008 擊倒附有吉祥物的フブキ hSD14-009，雙方 Gift 哪個先結算？",
+      "answer_zh": "先結算回合玩家的能力，因此先處理らでん的『薄明』。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "fa4834650b7bf6bdde11df5d33a27943cb749f843129724e6e914e7dda7f6efa"
+    },
+    "Q623": {
+      "question_zh": "らでん hSD15-008 使對方倒下時，何時以薄明回復 20 HP？",
+      "answer_zh": "對方倒下處理中先結算『使其倒下時』能力：先讓らでん回復 20 HP，再把對方成員送入棄牌區、對方生命減 1。對方翻開 1 張生命卡，將該應援送給對方舞台成員。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "fef4fd1927c607ded9e7317c744159935acb460c416dda372a78ebc7ad45092e"
+    },
+    "Q636": {
+      "question_zh": "己方舞台沒有らでん時，可以用まつたけダンス嗎？",
+      "answer_zh": "不能，因為沒有可選擇的成員。",
+      "status": "ai_draft_unreviewed",
+      "source_text_sha256": "b221f9da7032fd40990be6fdf670cde77fa7bc30132ca0ff29cecedc261d5303"
+    }
+  }
+}
