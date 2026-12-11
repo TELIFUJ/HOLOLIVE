@@ -1,0 +1,43 @@
+name: Holocard complete English catalogue
+on:
+  schedule:
+    - cron: '10 1 * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths: ['assistant/english/**', '.github/workflows/holocard_english.yml']
+permissions:
+  contents: write
+concurrency:
+  group: holocard-english-catalogue
+  cancel-in-progress: false
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r assistant/scripts/requirements.txt
+      - name: Collect all official English entries
+        run: python assistant/english/collect_english_catalogue.py --output /tmp/english-cards.json --snapshots assistant/english-evidence
+      - name: Validate complete coverage and prepare immutable batch
+        run: python assistant/english/publish_english.py /tmp/english-cards.json assistant/data/english
+      - name: Commit verified English catalogue
+        run: |
+          git config user.name 'holocard-data-bot'
+          git config user.email 'holocard-data-bot@users.noreply.github.com'
+          git add assistant/data/english
+          git commit -m 'Update complete verified English card catalogue'
+          git pull --rebase origin main
+          git push
+      - name: Preserve official source evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: holocard-english-evidence-${{ github.run_id }}
+          path: assistant/english-evidence/
+          retention-days: 90
+          if-no-files-found: warn
