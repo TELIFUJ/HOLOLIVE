@@ -1,16 +1,13 @@
-name: Holocard versioned price refresh
+name: Holocard versioned price refresh (manual; schedule paused)
+# Daily 08:45 Asia/Taipei is paused after source HTTP403 in run 48816513179.
+# Do not enable scheduled collection until a permitted source-access route passes validation.
 on:
-  schedule:
-    - cron: '45 0 * * *'
   workflow_dispatch:
     inputs:
       smoke:
         description: 'Run only the three regression card codes'
         type: boolean
         default: false
-  push:
-    branches: [main]
-    paths: ['assistant/prices/**', '.github/workflows/holocard_prices.yml']
 permissions:
   contents: read
 concurrency:
