@@ -1,0 +1,15 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261211T163348Z",
+  "updated_at": "2026-12-11T16:33:48.683776+00:00",
+  "count": 2283,
+  "path": "batches/20261211T163348Z/english-cards.json.gz",
+  "sha256": "2719aaa2dc195a649ba9da5cbe71603b5d5bee07ff62a57c3f4ce51b202b77d6",
+  "coverage": {
+    "source_url": "https://en.hololive-official-cardgame.com/cardlist/cardsearch/?keyword=&view=text",
+    "expected": 2283,
+    "collected": 2283,
+    "pages": 153,
+    "complete": true
+  }
+}
