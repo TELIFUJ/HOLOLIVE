@@ -1,0 +1,37 @@
+name: Isolated Yuyutei access diagnostic
+on:
+  push:
+    branches: ['diagnose/yuyutei-403-20261211']
+    paths: ['.github/workflows/yuyutei_access_diagnostic.yml']
+permissions:
+  contents: read
+jobs:
+  diagnose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests==2.32.5
+      - name: One normal GET; no database or website writes
+        run: |
+          python - <<'PY'
+          import requests,json,hashlib,datetime,pathlib,re
+          url="https://yuyu-tei.jp/sell/hocg/s/search?search_word=hBP02-084"
+          try:
+              r=requests.get(url,headers={"User-Agent":"HolocardResearch/0.1 (read-only price verification)"},timeout=30)
+              result={"at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"client":"requests/"+requests.__version__,"status":r.status_code,"url":r.url,"redirects":[x.status_code for x in r.history],"bytes":len(r.content),"sha256":hashlib.sha256(r.content).hexdigest(),"products":r.text.count('class="card-product'),"headers":{k:v for k,v in r.headers.items() if k.lower() in ["server","content-type","retry-after","location","via","x-cache","cf-mitigated"]},"response_prefix":r.text[:400] if r.status_code!=200 else None}
+          except requests.RequestException as e:
+              result={"client":"requests/"+requests.__version__,"error":type(e).__name__}
+          pathlib.Path("diagnostic.json").write_text(json.dumps(result,indent=2))
+          print(json.dumps(result))
+          raise SystemExit(0 if result.get("status")==200 else 1)
+          PY
+      - name: Preserve diagnostic result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: yuyutei-isolated-diagnostic
+          path: diagnostic.json
+          retention-days: 7
