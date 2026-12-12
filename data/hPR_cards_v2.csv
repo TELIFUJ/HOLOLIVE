@@ -3033,7 +3033,10 @@ Bloomレベル
 忘れられないfesにしよう！　40
 カードナンバー：
 hBP01-094"
-hPR,hBP01-095,オーロ・クロニー,https://hololive-official-cardgame.com/cardlist/?id=494&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hBP01-095_P.png,,PRカード,イラストレーター名：syowカードナンバー：hBP01-095,4,"Q: Q hBP01-095〈オーロ・クロニー〉のコラボエフェクト「巻き戻し」で、ツールの付いている相手のDebutのバックホロメンを選びました。 この場合、ツールは相手の手札に戻せますか？
+hPR,hBP01-095,オーロ・クロニー,https://hololive-official-cardgame.com/cardlist/?id=494&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hBP01-095_P.png,,PRカード,イラストレーター名：syowカードナンバー：hBP01-095,5,"Q: Q 自分のhBP01-095〈オーロ・クロニー〉のアーツ「早送り」を使い、このターンにステージに出したDebutホロメンをBloomさせました。 その後、自分のhBP06-027〈風真いろは〉がアーツ「一緒にすてっぷ」を使い、相手のホロメンをダウンさせた場合、hBP01-095〈オーロ・クロニー〉のアーツ「早送り」の能力でBloomさせたホロメンをBloomさせることはできますか？
+A: A はい、できます。
+
+Q: Q hBP01-095〈オーロ・クロニー〉のコラボエフェクト「巻き戻し」で、ツールの付いている相手のDebutのバックホロメンを選びました。 この場合、ツールは相手の手札に戻せますか？
 A: A はい、戻せます。
 
 Q: Q 残りHP70のコラボホロメンhBP01-095〈オーロ・クロニー〉のアーツ「早送り」を使い、バックホロメンの〈不知火フレア〉を手札のhSD07-007〈不知火フレア〉にbloomさせました。 その後、ブルームエフェクト「また一つ成長した私を」を使い、hBP01-095〈オーロ・クロニー〉と交代させた場合、アーツを使うことはできますか？
@@ -6284,8 +6287,8 @@ hBP06-018"
 hPR,hBP06-020,響咲リオナ,https://hololive-official-cardgame.com/cardlist/?id=2474&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hBP06-020_P_02.png,,PRカード,イラストレーター名：洋歩カードナンバー：hBP06-020,3,"Q: Q hBP06-020〈響咲リオナ〉のアーツ「レゾナンスロア」の能力は、1枚ずつアーカイブしたカードを見て、好きなタイミングで終えることはできますか？
 A: A いいえ、できません。 この場合、アーカイブする枚数を宣言してからデッキをアーカイブします。
 
-Q: Q 自分のデッキが1枚以下の時、hBP06-020〈響咲リオナ〉のギフト「意志の指揮者」の能力を使うことはできますか？
-A: A いいえ、できません。
+Q: Q 自分のデッキが1枚の時、hBP06-020〈響咲リオナ〉のギフト「意志の指揮者」の能力を使うことはできますか？
+A: A はい、できます。デッキの上から1枚をアーカイブした後、「アーカイブしたなら」以降の効果を解決します。 [12/11更新]掲載時の内容に誤りがございました。訂正してお詫び申し上げます。
 
 Q: Q 自分のデッキの枚数が7枚で推しホロメンがhBP06-002〈響咲リオナ〉の時、hBP06-020〈響咲リオナ〉のアーツ「レゾナンスロア」の能力でデッキを2枚アーカイブし、相手のセンターホロメンをダウンさせました。 この場合、hBP06-002〈響咲リオナ〉のSP推しスキル「生き抜いていくんです！」の能力を使って相手のライフを-1することはできますか？
 A: A はい、できます。","カードタイプ
@@ -8788,6 +8791,33 @@ PRカード
 もも寝子
 カードナンバー：
 hBP09-110"
+hPR,hBP10-062,一条莉々華,https://hololive-official-cardgame.com/cardlist/?id=3191&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hBP10-062_P.png,,PRカード,イラストレーター名：Umiカードナンバー：hBP10-062,0,,"カードタイプ
+ホロメン
+タグ
+#DEV_IS
+#ReGLOSS
+#料理
+#語学
+レアリティ
+P
+収録商品
+PRカード
+色
+HP
+150
+Bloomレベル
+1st
+バトンタッチ
+キーワード
+リラックスプレジデント
+自分のデッキから、〈莉々華が作ったご飯食べられるよね？〉1枚を公開し、手札に加える。そしてデッキをシャッフルする。
+アーツ
+てこやふ　50+
+自分のアーカイブの〈限界飯〉1枚につき、このアーツ+10。
+イラストレーター名：
+Umi
+カードナンバー：
+hBP10-062"
 hPR,hEB01-012,宝鐘マリン,https://hololive-official-cardgame.com/cardlist/?id=2569&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hEB01-012_P.png,,PRカード,イラストレーター名：矢吹健太朗カードナンバー：hEB01-012,0,,"カードタイプ
 ホロメン
 タグ
@@ -10071,7 +10101,10 @@ Debut
 おげげ
 カードナンバー：
 hSD10-002"
-hPR,hSD10-004,輪堂千速,https://hololive-official-cardgame.com/cardlist/?id=3069&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hSD10-004_P.png,,PRカード,イラストレーター名：猫山 桜梨カードナンバー：hSD10-004,1,"Q: Q hSD10-004〈輪堂千速〉のギフト「300馬力だよ！」の能力は、自分ホロメンが1stホロメンへBloomした直後でなくても使えますか？
+hPR,hSD10-004,輪堂千速,https://hololive-official-cardgame.com/cardlist/?id=3069&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hSD10-004_P.png,,PRカード,イラストレーター名：猫山 桜梨カードナンバー：hSD10-004,2,"Q: Q 自分の推しホロメンが〈輪堂千速〉で、前の相手のターンに自分のホロメンがダウンしていた時、hBP10-032〈輪堂千速〉のブルームエフェクト「FLOW GLOWとしての本懐」で、このターンに出したDebutホロメンの〈輪堂千速〉をhSD10-004〈輪堂千速〉へBloomさせました。 相手のステージに1stホロメンがいる場合、hSD10-004〈輪堂千速〉のギフト「300馬力だよ！」の能力で、もう1回Bloomできますか？
+A: A はい、できます。
+
+Q: Q hSD10-004〈輪堂千速〉のギフト「300馬力だよ！」の能力は、自分ホロメンが1stホロメンへBloomした直後でなくても使えますか？
 A: A はい、使えます。","カードタイプ
 ホロメン
 タグ
@@ -10268,7 +10301,8 @@ Debut
 おげげ
 カードナンバー：
 hSD11-002"
-hPR,hSD11-006,虎金妃笑虎,https://hololive-official-cardgame.com/cardlist/?id=2147&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hSD11-006_P.png,,PRカード,イラストレーター名：株式会社スタジオヴィガカードナンバー：hSD11-006,0,,"カードタイプ
+hPR,hSD11-006,虎金妃笑虎,https://hololive-official-cardgame.com/cardlist/?id=2147&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hSD11-006_P.png,,PRカード,イラストレーター名：株式会社スタジオヴィガカードナンバー：hSD11-006,1,"Q: Q 自分の推しホロメンがhSD11-001〈虎金妃笑虎〉で、自分のステージにhBP10-084〈虎金妃笑虎〉がいる時、自分のセンターホロメンのhSD11-006〈虎金妃笑虎〉のアーツ「虎嘯風生」を使い、黄エール1枚をアーカイブしました。 その後、hSD11-001〈虎金妃笑虎〉のSP推しスキル「ニコたんの名を呼ぶがいいさ！」を使った場合、特殊ダメージはいくつですか？
+A: A ギフト「自分を虎だと思ってる成人女性」の能力でアーカイブした黄エールは2枚として数えるため、特殊ダメージは60になります。","カードタイプ
 ホロメン
 タグ
 #DEV_IS
@@ -11026,6 +11060,50 @@ PRカード
 色
 カードナンバー：
 hY01-009"
+hPR,hY01-018,白エール,https://hololive-official-cardgame.com/cardlist/?id=3192&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY01-018_P.png,,PRカード,イラストレーター名：二十日／HATSUKAカードナンバー：hY01-018,0,,"カードタイプ
+エール
+レアリティ
+P
+収録商品
+PRカード
+色
+イラストレーター名：
+二十日／HATSUKA
+カードナンバー：
+hY01-018"
+hPR,hY01-019,白エール,https://hololive-official-cardgame.com/cardlist/?id=3193&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY01-019_P.png,,PRカード,イラストレーター名：めめんちカードナンバー：hY01-019,0,,"カードタイプ
+エール
+レアリティ
+P
+収録商品
+PRカード
+色
+イラストレーター名：
+めめんち
+カードナンバー：
+hY01-019"
+hPR,hY01-020,白エール,https://hololive-official-cardgame.com/cardlist/?id=3194&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY01-020_P.png,,PRカード,イラストレーター名：二十日／HATSUKAカードナンバー：hY01-020,0,,"カードタイプ
+エール
+レアリティ
+P
+収録商品
+PRカード
+色
+イラストレーター名：
+二十日／HATSUKA
+カードナンバー：
+hY01-020"
+hPR,hY01-021,白エール,https://hololive-official-cardgame.com/cardlist/?id=3195&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY01-021_P.png,,PRカード,イラストレーター名：二十日／HATSUKAカードナンバー：hY01-021,0,,"カードタイプ
+エール
+レアリティ
+P
+収録商品
+PRカード
+色
+イラストレーター名：
+二十日／HATSUKA
+カードナンバー：
+hY01-021"
 hPR,hY02-004,緑エール,https://hololive-official-cardgame.com/cardlist/?id=806&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY02-004_P.png,,PRカード,イラストレーター名：しろみにみカードナンバー：hY02-004,0,,"カードタイプ
 エール
 レアリティ
@@ -11135,6 +11213,28 @@ PRカード
 瀬戸
 カードナンバー：
 hY03-018"
+hPR,hY03-021,赤エール,https://hololive-official-cardgame.com/cardlist/?id=3196&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY03-021_P.png,,PRカード,イラストレーター名：めめんちカードナンバー：hY03-021,0,,"カードタイプ
+エール
+レアリティ
+P
+収録商品
+PRカード
+色
+イラストレーター名：
+めめんち
+カードナンバー：
+hY03-021"
+hPR,hY03-022,赤エール,https://hololive-official-cardgame.com/cardlist/?id=3197&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY03-022_P.png,,PRカード,イラストレーター名：めめんちカードナンバー：hY03-022,0,,"カードタイプ
+エール
+レアリティ
+P
+収録商品
+PRカード
+色
+イラストレーター名：
+めめんち
+カードナンバー：
+hY03-022"
 hPR,hY04-004,青エール,https://hololive-official-cardgame.com/cardlist/?id=807&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY04-004_P.png,,PRカード,イラストレーター名：しろみにみカードナンバー：hY04-004,0,,"カードタイプ
 エール
 レアリティ
@@ -11172,6 +11272,39 @@ PRカード
 瀬戸
 カードナンバー：
 hY04-015"
+hPR,hY04-018,青エール,https://hololive-official-cardgame.com/cardlist/?id=3198&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY04-018_P.png,,PRカード,イラストレーター名：HASUカードナンバー：hY04-018,0,,"カードタイプ
+エール
+レアリティ
+P
+収録商品
+PRカード
+色
+イラストレーター名：
+HASU
+カードナンバー：
+hY04-018"
+hPR,hY04-019,青エール,https://hololive-official-cardgame.com/cardlist/?id=3199&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY04-019_P.png,,PRカード,イラストレーター名：二十日／HATSUKAカードナンバー：hY04-019,0,,"カードタイプ
+エール
+レアリティ
+P
+収録商品
+PRカード
+色
+イラストレーター名：
+二十日／HATSUKA
+カードナンバー：
+hY04-019"
+hPR,hY04-020,青エール,https://hololive-official-cardgame.com/cardlist/?id=3200&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY04-020_P.png,,PRカード,イラストレーター名：めめんちカードナンバー：hY04-020,0,,"カードタイプ
+エール
+レアリティ
+P
+収録商品
+PRカード
+色
+イラストレーター名：
+めめんち
+カードナンバー：
+hY04-020"
 hPR,hY05-007,紫エール,https://hololive-official-cardgame.com/cardlist/?id=1133&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY05-007_P.png,,PRカード,カードナンバー：hY05-007,0,,"カードタイプ
 エール
 レアリティ
@@ -11184,6 +11317,17 @@ PRカード
 色
 カードナンバー：
 hY05-007"
+hPR,hY05-015,紫エール,https://hololive-official-cardgame.com/cardlist/?id=3201&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY05-015_P.png,,PRカード,イラストレーター名：kappe(ひらやま)カードナンバー：hY05-015,0,,"カードタイプ
+エール
+レアリティ
+P
+収録商品
+PRカード
+色
+イラストレーター名：
+kappe(ひらやま)
+カードナンバー：
+hY05-015"
 hPR,hY06-003,黄エール,https://hololive-official-cardgame.com/cardlist/?id=808&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY06-003_P.png,,PRカード,イラストレーター名：しろみにみカードナンバー：hY06-003,0,,"カードタイプ
 エール
 レアリティ
@@ -11210,3 +11354,25 @@ PRカード
 色
 カードナンバー：
 hY06-006"
+hPR,hY06-015,黄エール,https://hololive-official-cardgame.com/cardlist/?id=3202&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY06-015_P.png,,PRカード,イラストレーター名：HASUカードナンバー：hY06-015,0,,"カードタイプ
+エール
+レアリティ
+P
+収録商品
+PRカード
+色
+イラストレーター名：
+HASU
+カードナンバー：
+hY06-015"
+hPR,hY06-016,黄エール,https://hololive-official-cardgame.com/cardlist/?id=3203&%2Fcardlist%2Fcardsearch_ex=&expansion=hPR&view=image,https://hololive-official-cardgame.com/wp-content/images/cardlist/hPR/hY06-016_P.png,,PRカード,イラストレーター名：kappe(ひらやま)カードナンバー：hY06-016,0,,"カードタイプ
+エール
+レアリティ
+P
+収録商品
+PRカード
+色
+イラストレーター名：
+kappe(ひらやま)
+カードナンバー：
+hY06-016"
