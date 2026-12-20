@@ -1,0 +1,25 @@
+name: Holocard daily store prices
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/holocard_market.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '47 3 * * *'
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: holocard-market-daily
+  cancel-in-progress: false
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check print coverage and submit daily observations
+        run: python3 assistant/prices/market27.py --upload
