@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - 'assistant/prices/market27.py'
       - '.github/workflows/holocard_market.yml'
   workflow_dispatch:
   schedule:
