@@ -131,7 +131,7 @@ def live():
    (base/f).write_text(s);return s
   for g in sets:fetch('https://anianitarou.com/hocg-'+g+'-souba/',g)
   fetch('https://otachu-akiba.com/1gocard/buying_price/hololive-official-card/','ot')
-  fetch('https://akihabara-cardshop.com/holo-kaitori-shindan/','buy')
+  # Mercard buy page declined hosted requests. Keep offline evidence only.
   for g in groups:
    for page in range(1,32):
     suffix=('?division=4' if g==109 else '')+(('&' if g==109 else '?')+'page='+str(page) if page>1 else '')
