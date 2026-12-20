@@ -1,0 +1,152 @@
+import re,html,json,collections
+def plain(t):return html.unescape(re.sub(r'<[^>]*>',' ',t)).strip()
+def table(s):
+ for i,m in enumerate(re.finditer('<table.*?</table>',s,re.S)):
+  if i>1:break
+  for tr in re.findall(r'<tr[^>]*>.*?</tr>',m[0],re.S)[1:]:
+   r=list(map(plain,re.findall(r'<td[^>]*>(.*?)</td>',tr,re.S)))
+   if len(r)>3:
+    name,rar,k=r[1].rsplit(None,2);sell=r[2].split('円')[0];buy=r[3].split('円')[0]
+   else:name,rar=r[0].rsplit(None,1);rar=rar[1:-1];sell=r[1].split('円')[0];buy=r[2].split('円')[0];k=''
+   yield name,rar,k,sell,buy
+import os,sys,datetime as dt,unicodedata,base64,gzip,urllib.request,urllib.parse,time,pathlib,tempfile
+P=pathlib.Path
+tz=dt.timezone(dt.timedelta(hours=8))
+now=dt.datetime.now(tz)
+groups=[109,16,3,18,2,29,91,4,97,90,66,38,9,80,81,82,83,84,85,99,100,40,41,36,37,26,27,10,11,12,13,14,15,5]
+sets=['hbp%02d'%i for i in range(1,11)]+['heb01']
+def dump(v):return json.dumps(v,ensure_ascii=False,separators=(',',':'))
+def catalogue():
+ old=json.load(open('public/data/price-snapshot.json'))['records']
+ match=json.load(open('public/data/price-print-matches.json'))['matches']
+ index={k:[c,r,n,match[k][2] if k in match else None] for k,c,r,n,*_ in old}
+ ten={}
+ for p in json.load(open('public/data/hbp10.json'))['cards']:
+  pid=str(p['page_id']);k='hbp04/10184' if pid=='954' else 'ten/'+pid
+  val=[p['code'],p['fields']['レアリティ'],p['name_ja'],pid]
+  if k in index:assert index[k][0:2]==val[:2] and index[k][3]==pid
+  else:index[k]=val
+  ten[k]=val+[p['image_url']]
+ assert len(index)==3261 and len(ten)==236
+ P('public/data/ten27.json').write_text(dump(ten))
+ P('scripts/catalog27.b64').write_text(base64.b64encode(gzip.compress(dump(index).encode(),mtime=0)).decode())
+ return index
+def money(t):
+ x=t.strip().replace('¥','').replace('￥','').replace(',','')
+ if x.isdigit() and 0<int(x)<10000000:return int(x)
+def unique(items):
+ a=set(items)
+ return next(iter(a)) if len(a)==1 else None
+def stamp(md):
+ m,d=map(int,md.split('/'));day=dt.date(now.year,m,d)
+ if day>now.date()+dt.timedelta(days=1):day=day.replace(year=now.year-1)
+ return str(day)
+def matchkey(series,n,r,c=''):
+ n=re.sub(r'\s+','',unicodedata.normalize('NFKC',n)).lower()
+ if series=='hbp10':
+  reprint=r=='C' and (('hbp10' in n) if not c else not c.lower().startswith('hbp10-'))
+  n=n.split('(')[0]+('#re' if reprint else '')
+ return n,r
+def collect(index,base,shop):
+ q=collections.defaultdict(lambda:[None]*9);dates={}
+ # Per SKU: Yuyu-Tei via secondary (sell,buy), Mercard (sell,stock,id), Otachu (buy,date), Mercard buy, common group
+ by=collections.defaultdict(list);sr=collections.defaultdict(list)
+ for k,(c,r,n,pid) in index.items():
+  series='hbp10' if k.startswith('ten/') else k.split('/')[0]
+  by[c.lower(),r].append(k);sr[series,c.lower(),r].append(k)
+ for g in sets:
+  if not (base/g).exists():continue
+  s=(base/g).read_text()
+  m=re.search(r'(\d{1,2}/\d{1,2}) (\d\d:\d\d)時点',s)
+  if not m or '遊々亭' not in s:continue
+  dates[g]=stamp(m[1])+' '+m[2]
+  records=collections.defaultdict(list); targets=collections.defaultdict(list)
+  for n,r,c,a,b in table(s):records[matchkey(g,n,r)].append((c,money(a),money(b)))
+  for k,(c,r,n,pid) in index.items():
+   if k.startswith(('ten' if g=='hbp10' else g)+'/'):targets[matchkey(g,n,r,c)].append(k)
+  for t,ks in targets.items():
+   rows=records[t]
+   for k in ks[:]:
+    exact=[v for v in rows if v[0] and v[0]==index[k][0]]
+    if len(exact)==1 and sum(index[u][0]==index[k][0] for u in ks)==1:
+     q[k][:2]=exact[0][1:];rows.remove(exact[0]);ks.remove(k)
+   if len(ks)!=len(rows) or any(x[0] for x in rows):continue
+   for k in ks:
+    q[k][:2]=[unique(x[i] for x in rows) for i in [1,2]]
+    if len(ks)>1 and any(q[k][:2]):q[k][8]=len(ks)
+ for g in groups:
+  found=collections.defaultdict(dict)
+  for page in range(1,32):
+   f=shop/(('mc'+(str(page) if page>1 else '')) if g==109 else 'pack'+str(g)+('-'+str(page) if page>1 else ''))
+   if not f.exists():break
+   s=f.read_text()
+   title=re.search('<title>【(h[A-Za-z]+[0-9]+)】',s)
+   if g not in (109,5) and not title:continue
+   series='hbp10' if g==109 else 'promo' if g==5 else title[1].lower()
+   for id,t in re.findall(r'<a href="https://www.mercardholo.jp/product/(\d+)" class="item_data_link">(.*?)</a>',s,re.S):
+    name=re.search('goods_name">(.*?)</span>',t);code=re.search('model_number_value">(.*?)</span>',t);v=re.search('class="figure">([0-9,]+)',t)
+    if not(name and code and v):continue
+    c=re.search(r'h[a-zA-Z]+\d*-\d+',code[1],re.I);r=re.search('【(.*?)】',name[1])
+    if not c or not r or not money(v[1]):continue
+    st=re.search(r'在庫数\s*(\d+)点',plain(t));stock=int(st[1]) if st else 0 if '在庫なし' in plain(t) else None
+    found[c[0].lower(),r[1]][id]=[money(v[1]),stock,id]
+  for (c,r),offers in found.items():
+   keys=sr[series,c,r]
+   if c.startswith('hy') and c[2:3].isdigit() and not keys and g!=5:
+    keys=sr['yell01',c,r] if len(by[c,r])==1 else []
+   if g==5 and r=='P':keys=[k for k in by[c,r] if k.startswith('promo-')]
+   if len(offers)==len(keys)==1:q[keys[0]][2:5]=next(iter(offers.values()))
+ if (shop/'ot').exists():
+  ot=collections.defaultdict(list)
+  for row in re.findall('<tr[^>]*>(.*?)</tr>',(shop/'ot').read_text(),re.S):
+   cells=list(map(plain,re.findall('<td[^>]*>(.*?)</td>',row,re.S)))
+   if len(cells)<5: continue
+   c,r,n,v,day=cells[:5]
+   if money(v) and re.fullmatch(r'\d{1,2}/\d{1,2}',day):ot[c.lower(),r].append((money(v),stamp(day)))
+  for pair,ls in ot.items():
+   if len(by[pair])==1 and unique(ls):q[by[pair][0]][5:7]=ls[0]
+ if (shop/'buy').exists():
+  buy=collections.defaultdict(list)
+  for t in (shop/'buy').read_text().split('<div class="tr">')[1:]:
+   t=t.split('<!--tr-->')[0];c=re.search(r'h[a-zA-Z]+\d*-\d+',t,re.I);r=re.search(r'【([^】]+)】',t);v=re.search('class="price">([^<]+)',t)
+   if c and r and v and money(v[1]):buy[c[0].lower(),r[1]].append(money(v[1]))
+  for pair,ls in buy.items():
+   if len(by[pair])==1 and unique(ls):q[by[pair][0]][7]=ls[0]
+ quotes={k:v for k,v in q.items() if any(v[:8])}
+ return dict(day=str(now.date()),captured_at=now.isoformat(timespec='seconds'),source_dates=dates,quotes=quotes)
+def report(batch):
+ q=batch['quotes']
+ for name,keys in [('all',list(q)),('ten',[k for k in q if k.startswith('ten/') or k=='hbp04/10184'])]:
+  print(name,len(keys),[sum(q[k][i]!=None for k in keys)for i in range(9)],'sell',sum(bool(q[k][0] or q[k][2])for k in keys),'buy',sum(bool(q[k][1] or q[k][5] or q[k][7])for k in keys))
+if __name__=='__main__' and '--build' in sys.argv:
+ index=catalogue();b=collect(index,P('/tmp/hca27'),P('/tmp/shops27'));report(b);P('public/data/market27.json').write_text(dump(b))
+def live():
+ index=json.loads(gzip.decompress(base64.b64decode(P(__file__).with_name('catalog27.b64').read_bytes())))
+ with tempfile.TemporaryDirectory() as tmp:
+  base=P(tmp)
+  def fetch(url,f):
+   time.sleep(1.8)
+   with urllib.request.urlopen(url,timeout=40) as res:s=res.read().decode('utf8')
+   if 'captcha' in s.lower() and '<table' not in s and 'goods_name' not in s:raise ValueError('Verification page')
+   (base/f).write_text(s);return s
+  for g in sets:fetch('https://anianitarou.com/hocg-'+g+'-souba/',g)
+  fetch('https://otachu-akiba.com/1gocard/buying_price/hololive-official-card/','ot')
+  fetch('https://akihabara-cardshop.com/holo-kaitori-shindan/','buy')
+  for g in groups:
+   for page in range(1,32):
+    suffix=('?division=4' if g==109 else '')+(('&' if g==109 else '?')+'page='+str(page) if page>1 else '')
+    f=('mc'+(str(page) if page>1 else '')) if g==109 else 'pack'+str(g)+('-'+str(page) if page>1 else '')
+    s=fetch('https://www.mercardholo.jp/product-group/'+str(g)+suffix,f)
+    if 'goods_name' not in s:raise ValueError('No products: '+f)
+    if not re.search(r'(?:\?|&|&amp;)page='+str(page+1)+r'(?!\d)',s):break
+  batch=collect(index,base,base);report(batch)
+  q=batch['quotes'];ten=[v for k,v in q.items() if k.startswith('ten/')]
+  if len(batch['source_dates'])!=11 or len(q)<2700 or sum(bool(v[2] or v[0])for v in ten)<233 or sum(bool(v[1] or v[5] or v[7]) for v in ten)<120:raise ValueError('Incomplete coverage')
+  if '--upload' not in sys.argv:return
+  endpoint='https://ktcupyeopcffmtzzpewm.supabase.co/functions/v1/hocg-market-daily'
+  url=os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&audience='+urllib.parse.quote(endpoint,safe='')
+  req=urllib.request.Request(url,headers={'Authorization':'Bearer '+os.environ['ACTIONS_ID_TOKEN_REQUEST_TOKEN']})
+  with urllib.request.urlopen(req,timeout=20) as res:token=json.load(res)['value']
+  req=urllib.request.Request(endpoint,data=dump(batch).encode(),headers={'Authorization':'Bearer '+token,'Content-Type':'application/json'})
+  with urllib.request.urlopen(req,timeout=45) as res:print(json.load(res))
+if __name__=='__main__' and '--build' not in sys.argv:live()
