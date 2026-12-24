@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "batch_id": "20261224T063454Z",
+  "updated_at": "2026-12-24T06:34:54.957875+00:00",
+  "counts": {
+    "cards": 3318,
+    "members": 84,
+    "rulings": {
+      "ja": 817,
+      "en": 638
+    }
+  },
+  "changes": {
+    "baseline": false,
+    "added": [],
+    "removed": [],
+    "modified": []
+  },
+  "rules_changes": {
+    "added": [],
+    "removed": [],
+    "modified": [],
+    "baseline": false
+  },
+  "files": {
+    "catalogue": {
+      "path": "batches/20261224T063454Z/catalogue.json.gz",
+      "sha256": "09e31c0badfe0b2ce403847e7030c04f75c0653d298a5037e90681f34b8c9dae"
+    },
+    "rulings": {
+      "path": "batches/20261224T063454Z/rulings.json.gz",
+      "sha256": "aeccd39fd9e20225ff9d8bd03ba8e8eac124a13ee47e12d37a0072213eef66ed"
+    }
+  },
+  "update_method": "github_actions",
+  "translation_status": "curated_subset_nonofficial",
+  "supabase_status": "inactive_not_used"
+}
