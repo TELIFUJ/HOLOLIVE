@@ -1,14 +1,50 @@
 import re,html,json,collections
 def plain(t):return html.unescape(re.sub(r'<[^>]*>',' ',t)).strip()
+def normalized(s):
+ return re.sub(r'\s+',' ',unicodedata.normalize('NFKC',plain(s))).strip()
+def price_date(s):
+ # Only accept a date attached to this ranking, never a shopping widget.
+ t=normalized(re.sub(r'<(script|style)\b[^>]*>.*?</\1>',' ',s,flags=re.S|re.I))
+ if '遊々亭' not in t:return None
+ m=re.search(r'(?<![\d/])(\d{1,2}/\d{1,2})(?:\s+([01]\d:\d\d|2[0-3]:\d\d))?\s*時点\s*の\s*[^。|]{0,64}?相場',t)
+ if not m:m=re.search(r'遊々亭の販売価格の高い順[^。]{0,40}。[^。]{0,180}?\((\d{1,2}/\d{1,2})\s*時点\)',t)
+ if not m:return None
+ clock=m[2] if m.lastindex==2 else None
+ if clock and int(clock[-2:])>=60:return None
+ try:return stamp(m[1])+(' '+clock if clock else '')
+ except ValueError:return None
 def table(s):
- for i,m in enumerate(re.finditer('<table.*?</table>',s,re.S)):
-  if i>1:break
-  for tr in re.findall(r'<tr[^>]*>.*?</tr>',m[0],re.S)[1:]:
-   r=list(map(plain,re.findall(r'<td[^>]*>(.*?)</td>',tr,re.S)))
-   if len(r)>3:
-    name,rar,k=r[1].rsplit(None,2);sell=r[2].split('円')[0];buy=r[3].split('円')[0]
-   else:name,rar=r[0].rsplit(None,1);rar=rar[1:-1];sell=r[1].split('円')[0];buy=r[2].split('円')[0];k=''
+ seen=set()
+ for block in re.findall(r'<table\b[^>]*>(.*?)</table>',s,re.S|re.I):
+  rows=re.findall(r'<tr\b[^>]*>(.*?)</tr>',block,re.S|re.I)
+  if not rows:continue
+  def cells(row):return [normalized(x) for x in re.findall(r'<t[dh]\b[^>]*>(.*?)</t[dh]>',row,re.S|re.I)]
+  headings=cells(rows[0])
+  if not {'カード','買取'}.issubset(headings):continue
+  price=next((h for h in ('販売','販売価格','相場') if h in headings),None)
+  if not price:continue
+  ranked='順位' in headings
+  if ranked in seen:continue
+  seen.add(ranked)
+  for row in rows[1:]:
+   parts=cells(row)
+   if len(parts)!=len(headings):continue
+   data=dict(zip(headings,parts))
+   label=data['カード'];cell=data[price]
+   # 相場 may be an average. Only use the explicit store attribution.
+   direct=re.search(r'遊々亭\s*[:¥]?\s*([0-9][0-9,]*)',cell)
+   sell=direct[1] if direct else cell.split('円')[0] if price!='相場' or '遊々亭のみ' in cell else ''
+   buy=data['買取'].split('円')[0]
+   if ranked:
+    m=re.fullmatch(r'(.+?)\s+([a-zA-Z0-9+]+)\s+(h[a-zA-Z0-9]+-\d+)',label)
+    if not m:continue
+    name,rar,k=m.groups()
+   else:
+    m=re.fullmatch(r'(.+?)\s*\(([^()]+)\)',label)
+    if not m:continue
+    name,rar=m.groups();k=''
    yield name,rar,k,sell,buy
+  if len(seen)==2:break
 import os,sys,datetime as dt,unicodedata,base64,gzip,urllib.request,urllib.parse,time,pathlib,tempfile
 P=pathlib.Path
 tz=dt.timezone(dt.timedelta(hours=8))
@@ -57,9 +93,11 @@ def collect(index,base,shop):
  for g in sets:
   if not (base/g).exists():continue
   s=(base/g).read_text()
-  m=re.search(r'(\d{1,2}/\d{1,2}) (\d\d:\d\d)時点',s)
-  if not m or '遊々亭' not in s:continue
-  dates[g]=stamp(m[1])+' '+m[2]
+  date=price_date(s)
+  if not date:
+   print('series',g,'missing ranking timestamp or attribution','tables',s.count('<table'),'vendor', '遊々亭' in s,flush=True)
+   continue
+  dates[g]=date
   records=collections.defaultdict(list); targets=collections.defaultdict(list)
   for n,r,c,a,b in table(s):records[matchkey(g,n,r)].append((c,money(a),money(b)))
   for k,(c,r,n,pid) in index.items():
@@ -129,7 +167,13 @@ def live():
    with urllib.request.urlopen(url,timeout=40) as res:s=res.read().decode('utf8')
    if 'captcha' in s.lower() and '<table' not in s and 'goods_name' not in s:raise ValueError('Verification page')
    (base/f).write_text(s);return s
-  for g in sets:fetch('https://anianitarou.com/hocg-'+g+'-souba/',g)
+  for g in sets:
+   s=fetch('https://anianitarou.com/hocg-'+g+'-souba/',g)
+   print('ranking',g,'HTTP 200','bytes',len(s.encode()),'timestamp',price_date(s),'rows',sum(1 for _ in table(s)),flush=True)
+  if '--check-series' in sys.argv or os.environ.get('GITHUB_EVENT_NAME')=='push':
+   probe=collect(index,base,base)
+   if set(probe['source_dates'])!=set(sets):raise ValueError('Missing series: '+str(sorted(set(sets)-probe['source_dates'].keys())))
+   return
   fetch('https://otachu-akiba.com/1gocard/buying_price/hololive-official-card/','ot')
   # Mercard buy page declined hosted requests. Keep offline evidence only.
   for g in groups:
@@ -141,7 +185,11 @@ def live():
     if not re.search(r'(?:\?|&|&amp;)page='+str(page+1)+r'(?!\d)',s):break
   batch=collect(index,base,base);report(batch)
   q=batch['quotes'];ten=[v for k,v in q.items() if k.startswith('ten/')]
-  if len(batch['source_dates'])!=11 or len(q)<2700 or sum(bool(v[2] or v[0])for v in ten)<233 or sum(bool(v[1] or v[5] or v[7]) for v in ten)<120:raise ValueError('Incomplete coverage')
+  missing=sorted(set(sets)-batch['source_dates'].keys())
+  sell=sum(bool(v[2] or v[0]) for v in ten);buy=sum(bool(v[1] or v[5] or v[7]) for v in ten)
+  print('ten-only sell',sell,'buy',buy,'shared 954 available','hbp04/10184' in q)
+  if missing or len(q)<2700 or sell<233 or buy<120:
+   raise ValueError(f'Incomplete coverage: missing={missing}, total={len(q)}/2700, ten_sell={sell}/233, ten_buy={buy}/120')
   if '--upload' not in sys.argv:return
   endpoint='https://ktcupyeopcffmtzzpewm.supabase.co/functions/v1/hocg-market-daily'
   url=os.environ['ACTIONS_ID_TOKEN_REQUEST_URL']+'&audience='+urllib.parse.quote(endpoint,safe='')
