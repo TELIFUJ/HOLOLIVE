@@ -45,6 +45,7 @@ def table(s):
     name,rar=m.groups();k=''
    yield name,rar,k,sell,buy
   if len(seen)==2:break
+import urllib.error
 import os,sys,datetime as dt,unicodedata,base64,gzip,urllib.request,urllib.parse,time,pathlib,tempfile
 P=pathlib.Path
 tz=dt.timezone(dt.timedelta(hours=8))
@@ -162,6 +163,23 @@ def report(batch):
   print(name,len(keys),[sum(q[k][i]!=None for k in keys)for i in range(9)],'sell',sum(bool(q[k][0] or q[k][2])for k in keys),'buy',sum(bool(q[k][1] or q[k][5] or q[k][7])for k in keys))
 if __name__=='__main__' and '--build' in sys.argv:
  index=catalogue();b=collect(index,P('/tmp/hca27'),P('/tmp/shops27'));report(b);P('public/data/market27.json').write_text(dump(b))
+def get_ranking(fetch,g,wait=time.sleep):
+ url='https://anianitarou.com/hocg-'+g+'-souba/'
+ for attempt in (1,2):
+  try:
+   s=fetch(url,g)
+  except (urllib.error.URLError,TimeoutError) as exc:
+   status=getattr(exc,'code',None)
+   print('ranking',g,'attempt',attempt,'request failed',status or type(exc).__name__,flush=True)
+   if attempt==2 or status not in (None,500,502,503,504):raise
+  else:
+   date=price_date(s);rows=sum(1 for _ in table(s))
+   print('ranking',g,'attempt',attempt,'HTTP 200','bytes',len(s.encode()),'timestamp',date,'rows',rows,flush=True)
+   if date and rows:return
+   if re.search(r'captcha|challenge-platform|access denied|just a moment|ご利用を制限|アクセス制限|verify you are human',s,re.I):
+    raise ValueError(g+': access or verification page, collection stopped')
+   if attempt==2:raise ValueError(g+': no dated price table after one retry, keeping previous batch')
+  wait(30)
 def live():
  index=json.loads(gzip.decompress(base64.b64decode(P(__file__).with_name('catalog27.b64').read_bytes())))
  with tempfile.TemporaryDirectory() as tmp:
@@ -171,9 +189,7 @@ def live():
    with urllib.request.urlopen(url,timeout=40) as res:s=res.read().decode('utf8')
    if 'captcha' in s.lower() and '<table' not in s and 'goods_name' not in s:raise ValueError('Verification page')
    (base/f).write_text(s);return s
-  for g in sets:
-   s=fetch('https://anianitarou.com/hocg-'+g+'-souba/',g)
-   print('ranking',g,'HTTP 200','bytes',len(s.encode()),'timestamp',price_date(s),'rows',sum(1 for _ in table(s)),flush=True)
+  for g in sets:get_ranking(fetch,g)
   probe=collect(index,base,base)
   absent=sorted(set(sets)-probe['source_dates'].keys())
   if absent:raise ValueError('Missing or unmatched price series: '+str(absent))
