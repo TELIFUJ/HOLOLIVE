@@ -112,6 +112,10 @@ def collect(index,base,shop):
    for k in ks:
     q[k][:2]=[unique(x[i] for x in rows) for i in [1,2]]
     if len(ks)>1 and any(q[k][:2]):q[k][8]=len(ks)
+  linked=[q[k] for k in q if k.startswith(('ten' if g=='hbp10' else g)+'/')]
+  sells=sum(bool(v[0]) for v in linked);buys=sum(bool(v[1]) for v in linked)
+  print('series',g,'source',date,'matched sell',sells,'buy',buys,flush=True)
+  if not sells:dates.pop(g)
  for g in groups:
   found=collections.defaultdict(dict)
   for page in range(1,32):
@@ -170,10 +174,10 @@ def live():
   for g in sets:
    s=fetch('https://anianitarou.com/hocg-'+g+'-souba/',g)
    print('ranking',g,'HTTP 200','bytes',len(s.encode()),'timestamp',price_date(s),'rows',sum(1 for _ in table(s)),flush=True)
-  if '--check-series' in sys.argv or os.environ.get('GITHUB_EVENT_NAME')=='push':
-   probe=collect(index,base,base)
-   if set(probe['source_dates'])!=set(sets):raise ValueError('Missing series: '+str(sorted(set(sets)-probe['source_dates'].keys())))
-   return
+  probe=collect(index,base,base)
+  absent=sorted(set(sets)-probe['source_dates'].keys())
+  if absent:raise ValueError('Missing or unmatched price series: '+str(absent))
+  if '--check-series' in sys.argv:return
   fetch('https://otachu-akiba.com/1gocard/buying_price/hololive-official-card/','ot')
   # Mercard buy page declined hosted requests. Keep offline evidence only.
   for g in groups:
