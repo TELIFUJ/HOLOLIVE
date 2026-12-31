@@ -1,10 +1,10 @@
 {
   "schema_version": 1,
-  "batch_id": "20261230T075016Z",
-  "updated_at": "2026-12-30T07:50:16.453310+00:00",
+  "batch_id": "20261231T075434Z",
+  "updated_at": "2026-12-31T07:54:33.925721+00:00",
   "count": 2319,
-  "path": "batches/20261230T075016Z/english-cards.json.gz",
-  "sha256": "dbcd7c2d2ce5bd94a8a83d28c04dfee9a843dae1978ce6772d75577c507fac4b",
+  "path": "batches/20261231T075434Z/english-cards.json.gz",
+  "sha256": "ba10819e57b2c8971b51e7d583a5a6fa1475a721f3660bc6b0812a09243f4a2b",
   "coverage": {
     "source_url": "https://en.hololive-official-cardgame.com/cardlist/cardsearch/?keyword=&view=text",
     "expected": 2319,
