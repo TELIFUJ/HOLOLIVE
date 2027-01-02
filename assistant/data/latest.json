@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "batch_id": "20261231T070323Z",
-  "updated_at": "2026-12-31T07:03:23.011229+00:00",
+  "batch_id": "20270102T065655Z",
+  "updated_at": "2027-01-02T06:56:55.974261+00:00",
   "counts": {
     "cards": 3338,
     "members": 84,
@@ -24,12 +24,12 @@
   },
   "files": {
     "catalogue": {
-      "path": "batches/20261231T070323Z/catalogue.json.gz",
-      "sha256": "d13973e06720f2b31d34de895d083ee970b160c1003fdb9edcd134adefe48049"
+      "path": "batches/20270102T065655Z/catalogue.json.gz",
+      "sha256": "ca4e0ca3fd1086f25dd297e7e9af23ef8648c1f2ddaa0467e15083cf81222534"
     },
     "rulings": {
-      "path": "batches/20261231T070323Z/rulings.json.gz",
-      "sha256": "856b33b9b3aacf6fdb73f6b90b4385819a87a7872c4984c057515ed9583a63b5"
+      "path": "batches/20270102T065655Z/rulings.json.gz",
+      "sha256": "72e697265b614a9647869e84e4402905aa8716a32ad1308167d73bfdf74eff5f"
     }
   },
   "update_method": "github_actions",
